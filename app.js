@@ -25,6 +25,22 @@ if (typeof document !== "undefined") {
     document.getElementById("netMarginEl").textContent = `${res.netMargin}%（${res.betterPlan}）`;
   }
   ids.forEach(id => document.getElementById(id).addEventListener("input", render));
+  const copyBtn = document.getElementById("copyResultBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const [s, c, cm, sh, pr, pl] = ids.map(id => document.getElementById(id).value);
+      const res = calcShopeeMargin(s, c, cm, sh, pr, pl);
+      const summary = `【2026 蝦皮 12/11 新制毛利試算】\n售價 NT$${Number(s).toLocaleString()}｜成本 NT$${Number(c).toLocaleString()}\n平台總抽成：NT$${res.totalFee.toLocaleString()} (${res.feePct}%)\n實賺淨利：NT$${res.netProfit.toLocaleString()} (淨利率 ${res.netMargin}%，${res.betterPlan})\n👉 免費試算：https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/`;
+      const done = () => {
+        copyBtn.textContent = "✓ 已複製試算摘要，快去貼上分享！";
+        setTimeout(() => { copyBtn.textContent = "📋 一鍵複製試算結果摘要（貼到 Line 群 / Threads 討論）"; }, 2200);
+        if (typeof gtag === "function") gtag("event", "copy_result_summary", { tool: "tw-ecommerce-margin-calc" });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(done).catch(() => {});
+      }
+    });
+  }
   render();
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { calcShopeeMargin };
