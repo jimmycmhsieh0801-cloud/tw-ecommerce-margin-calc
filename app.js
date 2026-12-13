@@ -14,7 +14,20 @@ function calcShopeeMargin(sellPrice, costPrice, commPct = 5.5, shipFee = 60, pro
 }
 if (typeof document !== "undefined") {
   const ids = ["sellPrice", "costPrice", "commPct", "shipFee", "promoPct", "freeShipPlan"];
-  function render() {
+  const baseUrl = "https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/";
+  const params = new URLSearchParams(window.location.search);
+  ids.forEach(id => {
+    const val = params.get(id);
+    const el = document.getElementById(id);
+    if (val !== null && el) el.value = val;
+  });
+  function buildShareUrl() {
+    const q = new URLSearchParams();
+    ids.forEach(id => q.set(id, document.getElementById(id).value));
+    return `${baseUrl}?${q.toString()}`;
+  }
+  let interactTimer = null;
+  function render(fromUser = false) {
     const [s, c, cm, sh, pr, pl] = ids.map(id => document.getElementById(id).value);
     const res = calcShopeeMargin(s, c, cm, sh, pr, pl);
     document.getElementById("platformFeeEl").textContent = `NT$ ${res.totalFee.toLocaleString()}`;
@@ -23,16 +36,25 @@ if (typeof document !== "undefined") {
     np.textContent = `NT$ ${res.netProfit.toLocaleString()}`;
     np.className = "value " + (res.netProfit > 0 ? "good" : "danger");
     document.getElementById("netMarginEl").textContent = `${res.netMargin}%（${res.betterPlan}）`;
+    try {
+      const q = new URLSearchParams();
+      ids.forEach(id => q.set(id, document.getElementById(id).value));
+      window.history.replaceState(null, "", `?${q.toString()}`);
+    } catch (_) {}
+    if (fromUser && typeof gtag === "function") {
+      clearTimeout(interactTimer);
+      interactTimer = setTimeout(() => { gtag("event", "calc_interact", { tool: "tw-ecommerce-margin-calc" }); }, 1500);
+    }
   }
-  ids.forEach(id => document.getElementById(id).addEventListener("input", render));
+  ids.forEach(id => document.getElementById(id).addEventListener("input", () => render(true)));
   const copyBtn = document.getElementById("copyResultBtn");
   if (copyBtn) {
     copyBtn.addEventListener("click", () => {
       const [s, c, cm, sh, pr, pl] = ids.map(id => document.getElementById(id).value);
       const res = calcShopeeMargin(s, c, cm, sh, pr, pl);
-      const summary = `【2026 蝦皮 12/11 新制毛利試算】\n售價 NT$${Number(s).toLocaleString()}｜成本 NT$${Number(c).toLocaleString()}\n平台總抽成：NT$${res.totalFee.toLocaleString()} (${res.feePct}%)\n實賺淨利：NT$${res.netProfit.toLocaleString()} (淨利率 ${res.netMargin}%，${res.betterPlan})\n👉 免費試算：https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/`;
+      const summary = `【2026 蝦皮 12/11 新制毛利試算】\n售價 NT$${Number(s).toLocaleString()}｜成本 NT$${Number(c).toLocaleString()}\n平台總抽成：NT$${res.totalFee.toLocaleString()} (${res.feePct}%)\n實賺淨利：NT$${res.netProfit.toLocaleString()} (淨利率 ${res.netMargin}%，${res.betterPlan})\n👉 開啟同參數試算結果：${buildShareUrl()}`;
       const done = () => {
-        copyBtn.textContent = "✓ 已複製試算摘要，快去貼上分享！";
+        copyBtn.textContent = "✓ 已複製試算摘要與專屬連結！";
         setTimeout(() => { copyBtn.textContent = "📋 一鍵複製試算結果摘要（貼到 Line 群 / Threads 討論）"; }, 2200);
         if (typeof gtag === "function") gtag("event", "copy_result_summary", { tool: "tw-ecommerce-margin-calc" });
       };
@@ -41,6 +63,6 @@ if (typeof document !== "undefined") {
       }
     });
   }
-  render();
+  render(false);
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { calcShopeeMargin };
