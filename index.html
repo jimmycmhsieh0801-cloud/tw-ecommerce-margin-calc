@@ -125,8 +125,10 @@
     .hidden { display: none; }
     footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 28px; }
   </style>
+  <link rel="stylesheet" href="/assets/theme.v1.css" />
 </head>
-<body>
+<body class="tw-ui-themed">
+  <!-- TW-NAV:START --><nav class="tw-ui-nav" aria-label="主導覽列"><div class="tw-ui-nav-inner"><a class="tw-ui-brand" href="https://jimmycmhsieh0801-cloud.github.io/"><span class="tw-ui-brand-dot"></span>台灣實用計算機工具箱</a><div class="tw-ui-links"><a href="https://jimmycmhsieh0801-cloud.github.io/">全部工具</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-ecommerce-margin-calc/">蝦皮試算</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-mortgage-calc/">房貸試算</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-income-tax-calc/">所得稅</a><a href="https://jimmycmhsieh0801-cloud.github.io/tw-labor-pension-calc/">勞退自提</a><a href="https://jimmycmhsieh0801-cloud.github.io/#guideList">深度攻略</a></div></div></nav><!-- TW-NAV:END -->
   <div class="container">
     <header>
       <div class="badge">依據 2026/12/11 最新蝦皮賣家手續費與專案費率</div>
@@ -159,6 +161,19 @@
       <div class="metric"><div class="label">平台總抽成佔售價比例</div><div class="value" id="feePctEl">--</div></div>
       <div class="metric"><div class="label">扣除成本後實賺淨利</div><div class="value good" id="netProfitEl">--</div></div>
       <div class="metric"><div class="label">實際淨利率 / 專案建議</div><div class="value highlight" id="netMarginEl">--</div></div>
+    </div>
+    <div class="tw-ui-ratio-box" aria-label="售價結構佔比">
+      <div style="font-size:0.82rem;font-weight:700;color:#0f172a;">售價拆解比例（抽成 vs 成本 vs 淨利）</div>
+      <div class="tw-ui-ratio-bar">
+        <div id="segFeeBar" class="tw-ui-seg-fee" style="width:20%;"></div>
+        <div id="segCostBar" class="tw-ui-seg-cost" style="width:50%;"></div>
+        <div id="segNetBar" class="tw-ui-seg-net" style="width:30%;"></div>
+      </div>
+      <div class="tw-ui-ratio-legend">
+        <span><i class="tw-ui-dot" style="background:#ea580c;"></i>平台抽成 <strong id="legFeePct">--</strong></span>
+        <span><i class="tw-ui-dot" style="background:#64748b;"></i>進貨成本 <strong id="legCostPct">--</strong></span>
+        <span><i class="tw-ui-dot" style="background:#059669;"></i>實賺淨利 <strong id="legNetPct">--</strong></span>
+      </div>
     </div>
     <div style="margin-top:12px;">
       <button type="button" id="copyResultBtn" style="width:100%;padding:9px 12px;border:1px solid #0284c7;border-radius:8px;background:#e0f2fe;color:#0369a1;font-weight:700;font-size:0.88rem;cursor:pointer;">📋 一鍵複製試算結果摘要（貼到 Line 群 / Threads 討論）</button>

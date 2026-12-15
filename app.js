@@ -36,6 +36,22 @@ if (typeof document !== "undefined") {
     np.textContent = `NT$ ${res.netProfit.toLocaleString()}`;
     np.className = "value " + (res.netProfit > 0 ? "good" : "danger");
     document.getElementById("netMarginEl").textContent = `${res.netMargin}%（${res.betterPlan}）`;
+    const sellNum = Math.max(1, Number(s) || 0);
+    const costNum = Math.max(0, Number(c) || 0);
+    const feePctBar = Math.min(100, Math.max(0, (res.totalFee / sellNum) * 100));
+    const costPctBar = Math.min(100 - feePctBar, Math.max(0, (costNum / sellNum) * 100));
+    const netPctBar = Math.max(0, 100 - feePctBar - costPctBar);
+    const feeBar = document.getElementById("segFeeBar");
+    const costBar = document.getElementById("segCostBar");
+    const netBar = document.getElementById("segNetBar");
+    if (feeBar && costBar && netBar) {
+      feeBar.style.width = `${feePctBar.toFixed(1)}%`;
+      costBar.style.width = `${costPctBar.toFixed(1)}%`;
+      netBar.style.width = `${netPctBar.toFixed(1)}%`;
+      document.getElementById("legFeePct").textContent = `${feePctBar.toFixed(1)}%`;
+      document.getElementById("legCostPct").textContent = `${((costNum / sellNum) * 100).toFixed(1)}%`;
+      document.getElementById("legNetPct").textContent = `${res.netMargin}%`;
+    }
     try {
       const q = new URLSearchParams();
       ids.forEach(id => q.set(id, document.getElementById(id).value));
