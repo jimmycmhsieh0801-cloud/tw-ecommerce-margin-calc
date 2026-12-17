@@ -6,7 +6,7 @@ function calcShopeeMargin(sellPrice, costPrice, commPct = 5.5, shipFee = 60, pro
   const promo = s * (Math.max(0, Number(promoPct) || 0) / 100);
   const payFee = (s + Math.max(0, Number(shipFee) || 0)) * 0.025;
   const freeShipFee = (plan === "cap" && s > 99) ? 65 : s * 0.065;
-  const totalFee = Math.round(comm + promo + payFee + freeShipFee);
+  const totalFee = Math.round(comm + promo) + Math.round(payFee) + Math.round(freeShipFee);
   const feePct = s > 0 ? Math.round((totalFee / s) * 1000) / 10 : 0;
   const netProfit = Math.round(s - c - totalFee);
   const netMargin = s > 0 ? Math.round((netProfit / s) * 1000) / 10 : 0;

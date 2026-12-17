@@ -10,8 +10,10 @@ console.log("ECOM_MARGIN_TESTS_PASSED");
 for (const price of [1, 99, 100, 500, 1000, 2000]) {
  const pct = calcShopeeMargin(price, 0, 0, 0, 0, "pct");
  const fixed = calcShopeeMargin(price, 0, 0, 0, 0, "cap");
- assert.strictEqual(pct.totalFee, Math.round(price * .09));
- assert.strictEqual(fixed.totalFee, Math.round(price * .025 + (price <= 99 ? price * .065 : 65)));
+ assert.strictEqual(pct.totalFee, Math.round(price * .025) + Math.round(price * .065));
+ assert.strictEqual(fixed.totalFee, Math.round(price * .025) + Math.round(price <= 99 ? price * .065 : 65));
  if (price <= 99 || price === 1000) assert.strictEqual(fixed.betterPlan, "兩方案活動費相同");
 }
 console.log("OFFICIAL_PLAN_BOUNDARIES_PASSED");
+
+assert.strictEqual(calcShopeeMargin(99, 0, 0, 0, 0, "pct").totalFee, 8); // 2 + 6, not round(8.91)
