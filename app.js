@@ -1,3 +1,4 @@
+// 非冷凍方案一／二、非蝦皮小舖；5.5% 與 4% 為示例，實際分類及加收依後台填入。
 function calcShopeeMargin(sellPrice, costPrice, commPct = 5.5, shipFee = 60, promoPct = 4.0, plan = "pct") {
   const s = Math.max(0, Number(sellPrice) || 0);
   const c = Math.max(0, Number(costPrice) || 0);
@@ -9,7 +10,7 @@ function calcShopeeMargin(sellPrice, costPrice, commPct = 5.5, shipFee = 60, pro
   const feePct = s > 0 ? Math.round((totalFee / s) * 1000) / 10 : 0;
   const netProfit = Math.round(s - c - totalFee);
   const netMargin = s > 0 ? Math.round((netProfit / s) * 1000) / 10 : 0;
-  const betterPlan = s >= 1000 ? "建議選「65元固定」較省" : "建議選「6.5%比例」較省";
+  const betterPlan = s <= 99 || s === 1000 ? "兩方案活動費相同" : s > 1000 ? "建議選「每筆65元固定」較省" : "建議選「6.5%比例」較省";
   return { totalFee, feePct, netProfit, netMargin, betterPlan };
 }
 if (typeof document !== "undefined") {

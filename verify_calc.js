@@ -5,3 +5,13 @@ const r = calcShopeeMargin(1000, 500, 5, 60, 0, "pct");
 assert.strictEqual(r.totalFee, 142);
 assert.strictEqual(r.netProfit, 358);
 console.log("ECOM_MARGIN_TESTS_PASSED");
+
+// 官方分段門檻與兩方案交點；不將 65 元誤作比例封頂。
+for (const price of [1, 99, 100, 500, 1000, 2000]) {
+ const pct = calcShopeeMargin(price, 0, 0, 0, 0, "pct");
+ const fixed = calcShopeeMargin(price, 0, 0, 0, 0, "cap");
+ assert.strictEqual(pct.totalFee, Math.round(price * .09));
+ assert.strictEqual(fixed.totalFee, Math.round(price * .025 + (price <= 99 ? price * .065 : 65)));
+ if (price <= 99 || price === 1000) assert.strictEqual(fixed.betterPlan, "兩方案活動費相同");
+}
+console.log("OFFICIAL_PLAN_BOUNDARIES_PASSED");

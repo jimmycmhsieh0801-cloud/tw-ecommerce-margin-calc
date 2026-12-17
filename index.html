@@ -48,7 +48,7 @@
   }
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026年12月11日蝦皮免運專案費率調高多少？", "acceptedAnswer": {"@type": "Answer", "text": "自 2026 年 12 月 11 日起，蝦皮免運及進階賣家專案按比例方案由 6% 調高至 6.5%，每單固定上限方案由 60 元調高至 65 元；單筆 99 元以下小額訂單一律採 6.5% 計收。"}}, {"@type": "Question", "name": "蝦皮免運專案選 6.5% 還是每單固定 65 元比較划算？", "acceptedAnswer": {"@type": "Answer", "text": "以 65 ÷ 6.5% 換算，分界點剛好是客單價 1,000 元。平均客單價超過 1,000 元的賣場選「每單 65 元」較省；客單價低於 1,000 元則選「6.5%」較省。"}}, {"@type": "Question", "name": "蝦皮金流與系統處理費 2.5% 是用什麼金額計算？", "acceptedAnswer": {"@type": "Answer", "text": "金流與系統處理費 2.5% 是以「買家實付金額加上平台補貼與運費」為基礎計算，因此賣場設定免運或運費較高時，運費部分也會被計入 2.5% 金流處理費。"}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2026年12月11日蝦皮免運專案費率調高多少？", "acceptedAnswer": {"@type": "Answer", "text": "自 2026 年 12 月 11 日起，蝦皮免運及進階賣家專案按比例方案由 6% 調高至 6.5%，每單每筆訂單固定方案由 60 元調高至 65 元；單筆 99 元以下小額訂單一律採 6.5% 計收。"}}, {"@type": "Question", "name": "蝦皮免運專案選 6.5% 還是每單固定 65 元比較划算？", "acceptedAnswer": {"@type": "Answer", "text": "以 65 ÷ 6.5% 換算，分界點剛好是客單價 1,000 元。平均客單價超過 1,000 元的賣場選「每單 65 元」較省；客單價低於 1,000 元則選「6.5%」較省。"}}, {"@type": "Question", "name": "蝦皮金流與系統處理費 2.5% 是用什麼金額計算？", "acceptedAnswer": {"@type": "Answer", "text": "金流與系統處理費 2.5% 是以「買家實付金額加上平台補貼與運費」為基礎計算，因此賣場設定免運或運費較高時，運費部分也會被計入 2.5% 金流處理費。"}}]}
   </script>
   <style>
     :root {
@@ -158,15 +158,15 @@
   <div class="tw-ui-calc-split">
   <div class="tw-ui-calc-inputs">
   <div class="grid-2">
-    <div><label for="sellPrice">商品售價（元）</label><input type="number" id="sellPrice" value="690" min="1" step="10" /></div>
+    <div><label for="sellPrice">整筆訂單商品金額（元，扣賣家折扣後）</label><input type="number" id="sellPrice" value="690" min="1" step="10" /></div>
     <div><label for="costPrice">進貨＋包材成本（元）</label><input type="number" id="costPrice" value="350" min="0" step="10" /></div>
   </div>
   <div class="grid-2" style="margin-top:12px;">
-    <div><label for="commPct">商品分類成交手續費（%，常見 3%～8.5%）</label><input type="number" id="commPct" value="5.5" min="0" max="25" step="0.5" /></div>
+    <div><label for="commPct">商品分類成交手續費（%，依後台填入；5.5% 僅示例）</label><input type="number" id="commPct" value="5.5" min="0" max="25" step="0.5" /></div>
     <div><label for="shipFee">買家支付運費（元，計入 2.5% 金流處理費）</label><input type="number" id="shipFee" value="60" min="0" max="500" step="10" /></div>
   </div>
   <div class="grid-2" style="margin-top:12px;">
-    <div><label for="promoPct">促銷檔期／較長備貨／蝦幣加總（%，例：檔期+4%）</label><input type="number" id="promoPct" value="4.0" min="0" max="20" step="0.5" /></div>
+    <div><label for="promoPct">促銷／較長備貨／蝦幣加總（%，4% 僅示例）</label><input type="number" id="promoPct" value="4.0" min="0" max="20" step="0.5" /></div>
     <div><label for="freeShipPlan">免運及進階賣家專案（12/11 新制）</label>
       <select id="freeShipPlan">
         <option value="pct" selected>方案一：按比例 6.5%</option>
@@ -210,21 +210,22 @@
       <div class="gear-grid" id="gearGrid"></div>
     </section>
 
-    <article class="card seo-section">
+    <section class="card" id="official-policy"><h2>官方條款核對與試算範圍（2026/12/17）</h2><p>依 2026/12/11 最新修改、同日 00:00 起適用的<a href="https://help.shopee.tw/portal/4/article/115749-">免運及進階賣家專案條款</a>：方案一全店每筆訂單收 6.5%；方案二訂單 1～99 元收 6.5%，100 元以上每筆固定 65 元，並非每件商品收費，也不是比例費的封頂。訂單金額為扣除賣家折扣後的商品成交單價乘數量。</p><p>方案三／四的冷凍訂單滿 100 元每筆原價 85 元，推廣優惠 80 元適用至 2027/12/31；99 元以下收 6.5%。方案三非冷凍訂單收 6.5%，方案四非冷凍訂單依方案二分段計費。本頁計算器及比較表僅試算非冷凍方案一／二，冷凍訂單不適用。</p><p>蝦皮小舖不得報名或參與免運及進階賣家專案，本試算不適用小舖。即使訂單未達免運門檻或使用非指定物流，仍依方案收取活動服務費；免運優惠資格與服務費收取是不同條件。方案切換須經審核，不是每筆訂單自由切換。</p><p><a href="https://help.shopee.tw/portal/4/article/139826">蝦幣回饋條款</a>最新修改日為 2026/12/11，長短期方案有不同上線與報名時程，年度活動另依公告抽成；未使用回饋券亦可能收活動服務費，須將適用費率填入加總欄位。分類成交費率、檔期加收與較長備貨細則仍待賣家中心原文核定；預填 5.5% 與 4% 僅為計算示例，不代表最新通用品類費率。</p><p>一般付款方式金流費 2.5% 自 2026/1/1 起適用，信用卡分期另計，詳<a href="https://help.shopee.tw/portal/4/article/77267">服務條款第 19 條</a>。售價應輸入扣除賣家折扣、加回蝦皮補貼後的商品金額，運費另填；本工具以總額最後四捨五入估算，未處理逐項取整、單件成交費上限及個別優惠，實扣以後台明細為準。</p></section>
+<article class="card seo-section">
       <h2>2026 蝦皮賣家手續費新制總整理（含 12/11 調整）</h2>
-      <p>自 <strong>2026 年 12 月 11 日</strong>起，蝦皮免運及進階賣家專案費率調高至 <strong>6.5%</strong>（固定上限方案調為 <strong>65 元</strong>），加上統一 <strong>2.5% 金流與系統處理費</strong>、品類成交手續費（3%～8.5%）以及促銷檔期未參加長期蝦幣活動之 <strong>+4%</strong> 加收，單筆總抽成常達 <strong>14%～20%</strong>。</p>
+      <p>自 <strong>2026 年 12 月 11 日</strong>起，蝦皮免運及進階賣家專案費率調高至 <strong>6.5%</strong>（每筆訂單固定方案調為 <strong>65 元</strong>），加上統一 <strong>2.5% 金流與系統處理費</strong>、依品類填入的成交手續費以及促銷檔期未參加長期蝦幣活動之 <strong>+4%</strong> 加收，單筆總抽成常達 <strong>14%～20%</strong>。</p>
       <table>
         <thead><tr><th>費用項目</th><th>2026 最新費率（12/11起）</th><th>計算基準說明</th></tr></thead>
         <tbody>
-          <tr><td>成交手續費</td><td>依品類約 3% ～ 8.5%</td><td>商品售出金額 × 數量（一般賣家單件上限 35,000 元）</td></tr>
+          <tr><td>成交手續費</td><td>依官方分類表填入</td><td>商品售出金額 × 數量（一般賣家單件上限 35,000 元）</td></tr>
           <tr><td>促銷檔期加收</td><td>一般 +4% / 商城 +5%</td><td>僅參加「長期蝦幣回饋」者於檔期免收</td></tr>
           <tr><td>免運及進階專案</td><td>方案一 6.5% ／ 方案二 65 元</td><td>單筆 ≤99 元一律收 6.5%；客單 ≥1,000 元選方案二較省</td></tr>
           <tr><td>金流與系統處理費</td><td>2.5%</td><td>（商品金額＋買家運費＋蝦皮補貼）× 2.5%</td></tr>
-          <tr><td>較長備貨服務費</td><td>2天 2% ／ 3天以上 3%</td><td>12/11 起取消較長備貨商品數量比例限制</td></tr>
+          <tr><td>較長備貨服務費</td><td>費率與門檻待官方原文核定</td><td>適用門檻待官方原文核定</td></tr>
         </tbody>
       </table>
       <h3>常見問題 (FAQ)</h3>
-      <p><strong>Q1：2026 年 12 月 11 日蝦皮免運專案費率調高多少？</strong><br>按比例方案由原本 6% 調高至 <strong>6.5%</strong>，每單固定上限方案由 60 元調高至 <strong>65 元</strong>；單筆 99 元（含）以下小額訂單一律採 6.5% 計收。</p>
+      <p><strong>Q1：2026 年 12 月 11 日蝦皮免運專案費率調高多少？</strong><br>按比例方案由原本 6% 調高至 <strong>6.5%</strong>，每單每筆訂單固定方案由 60 元調高至 <strong>65 元</strong>；單筆 99 元（含）以下小額訂單一律採 6.5% 計收。</p>
       <p><strong>Q2：免運專案選 6.5% 還是每單固定 65 元比較划算？</strong><br>分界點是 <strong>NT$ 1,000</strong>（<code>65 ÷ 0.065 = 1,000</code>）。平均客單價超過 1,000 元的賣場選「每單 65 元」省很大；客單價低於 1,000 元則維持「6.5%」較划算。</p>
       <p><strong>Q3：為什麼後台撥款比自己算的還要少一點？</strong><br>除了代收轉付發票每張 NT$ 2.5 外，最常被漏算的是「買家運費（如超商 60 元）」同樣會被計入 2.5% 金流處理費，且促銷檔期若未參加長期蝦幣活動會多扣 4%。</p>
 
